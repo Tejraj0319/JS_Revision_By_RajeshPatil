@@ -1404,28 +1404,20 @@
 
 
 // find greatest common divisor
-// const greatestCommonDivisior = function (a, b) {
+// let divisior = (a, b) => {
 //     let count = 0
-//     let num1_divisiors = []
-//     let num2_divisiors = []
 //     for (let i = 1; i < a; i++) {
-//         num1_divisiors.push(a / i)
-//     }
-//     for (let i = 1; i < b; i++) {
-//         num2_divisiors.push(b / i)
-//     }
-//     for (let i = 0; i < num1_divisiors.length; i++) {
-//         for (let j = 0; j < num2_divisiors.length; j++) {
-//             if (num1_divisiors[i] == num2_divisiors[j]) {
-//                 if (count < num1_divisiors[i]) {
-//                     count = num1_divisiors[i];
+//         if (a % i === 0) {
+//             if (b % i === 0) {
+//                 if (count < i) {
+//                     count = i;
 //                 }
 //             }
 //         }
 //     }
 //     return count;
 // }
-// console.log(greatestCommonDivisior(18, 12))
+// console.log(divisior(18, 24))
 
 
 
