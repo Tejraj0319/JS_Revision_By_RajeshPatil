@@ -1422,17 +1422,36 @@
 
 
 // Remove Duplicate Characters from string.
-const removeRepeatedChar = function (str) {
-    let obj = {}
-    let newStr = ""
-    for (let char of str) {
-        obj[char] = (obj[char] || 0) + 1
-    }
-    for (let char in obj) {
-        if (obj[char] === 1) {
-            newStr += char
+// const removeRepeatedChar = function (str) {
+//     let obj = {}
+//     let newStr = ""
+//     for (let char of str) {
+//         obj[char] = (obj[char] || 0) + 1
+//     }
+//     for (let char in obj) {
+//         if (obj[char] === 1) {
+//             newStr += char
+//         }
+//     }
+//     return newStr
+// }
+// console.log(removeRepeatedChar("HelloWorld!"));
+
+
+
+// LeetCode 3866. First Unique Even Element
+var firstUniqueEven = function (nums) {
+    let map = new Map();
+    for (let i = 0; i < nums.length; i++) {
+        if (nums[i] % 2 === 0) {
+            map.set(nums[i], (map.get(nums[i]) || 0) + 1)
         }
     }
-    return newStr
-}
-console.log(removeRepeatedChar("HelloWorld!"));
+    for (let [key, value] of map) {
+        if (value === 1) {
+            return key
+        }
+    }
+    return -1;
+};
+console.log(firstUniqueEven([1, 2, 3, 2, 1, 4]))
