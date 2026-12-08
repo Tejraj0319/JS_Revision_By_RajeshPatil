@@ -1,0 +1,135 @@
+◆ ➤ ❓ ★ 💡 ↪ 📌
+
+- let can re-initialize.
+- const do not allow re-initialization.
+- In const value should be assigned at time of declaration.
+- in var same variable can declared multiple times, but not let and const.
+e.g. var a, var a
+- var has global scope let and const not.
+
+
+DATA TYPES:
+
+* Primitive
+- number: 8byte 64bit,
+- string : string can be written in "" and '' as well, 
+- boolean, 
+- undefined(Var declared but no value assigned), 
+- null : intensional absence of value we add by own.
+when to use "null"❓
+Use while represent uncertain values(if val is not fix), 
+- bigint : let num = 123456787654323456n (n tells JS that the value is a BigInt.), 
+- symbol: It is used to create unique value
+          e.g.const id1= Symbol("id");
+
+* Non-Primitive 
+- array : In js array is not array its actually object, 
+- object : call by reference same for array
+WHY❓
+Memory concern/storage consumption, 
+- function : We can store function in variable in js.
+
+
+Primitive type	        Wrapper object / constructor
+- number	                       Number
+- string	                       String
+- boolean	                       Boolean
+- bigint	                       BigInt
+- symbol	                       Symbol
+- null and undefined, do not have wrapper objects.
+
+Primitive data-types are "pass by value".
+e.g. let a = 5;
+     let b = a;
+     both a and b have diff address different story no relation bwt them
+Non-Primitive data types are "pass by reference".
+e.g.
+let obj1 = {
+    name: "xyz",
+    age: 23
+}
+let obj2 = obj1
+obj2.age = 50;
+console.log(obj1);
+console.log(obj2);
+
+WHY❓
+Objects are call by reference cause objects stores lot of data suppose  obj1 has memory of 5 mb and then you have to assign to new obj2 lot of memory consumption this is.
+
+
+
+💡 All non-Primitive in js are object types.
+
+💡 Primitive are immutable. new value will be stored in new memory location but old value remains in same memory location.
+
+💡 Non-Primitive are mutable.
+
+💡 if you try to check typeof null it show object which is very big bug in js also known as "legacy bug" which is not fixed yet till.
+
+----------------------------------------------------------------------------------------------------------------------------------------
+
+📌 JavaScript DOM Manipulation | The Document Object Model (DOM) Explained | Javascript Full Course #13
+
+HTML element:
+
+<h1 style="background-color:orange color:brown" id="first">Strike is coming!</h1>
+
+What is if we convert HTML element into object❓
+
+temp1 = {
+    tagName: "h1",
+    id: "first",
+    style:{
+        background-color:"orange",
+        color:"brown"
+    },
+    textContent:"Strike is coming!"
+}
+
+- but you don't need to do this conversion manually your browser will do this automatically.
+
+let temp = window.document.getElementById("first");
+console.log(temp)
+typeof temp is object
+
+◆ WINDOW 
+- "window" is your global object.
+- Created by browser.
+Why is it called a global object❓
+- Because it provides access to globally available browser features.
+  e.g. window.console.log();
+       window.alert();
+       window.setTimeout();
+       window.localStorage;
+       window.document;
+       window.location;
+       ...
+- your variable declaration using "var" and "function declaration" becomes properties of your window object.
+- Using "window" prefix is not mandatory.
+- document contains your complete HTML body in form of object.
+console.log(document);
+- inside your body there can be 1000 of children so we can store it in from of array.
+e.g. 
+temp1 = {};
+temp2 = {};
+body={
+    ...:"...",
+    ...:"...",
+    children:[temp1, temp2];
+    ...:"...",
+    ...:"...",
+}
+
+◆ METHODS OF DOM
+const temp = document.getElementById("first")
+temp.innerHTML
+temp.innerText
+temp.textContent
+
+What's the difference❓
+- innerHTML : Will display everything inside id.
+- innerText : Will display whatever is displaying on UI.
+- textContent : Ignore tag and will display entire text.
+
+No need to remember all these methods.
+
