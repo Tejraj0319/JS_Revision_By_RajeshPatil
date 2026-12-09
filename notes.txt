@@ -74,7 +74,7 @@ HTML element:
 
 <h1 style="background-color:orange color:brown" id="first">Strike is coming!</h1>
 
-What is if we convert HTML element into object❓
+What if we convert above HTML element into object❓
 
 temp1 = {
     tagName: "h1",
@@ -90,7 +90,7 @@ temp1 = {
 
 let temp = window.document.getElementById("first");
 console.log(temp)
-typeof temp is object
+*** typeof temp is object ***
 
 ◆ WINDOW 
 - "window" is your global object.
@@ -106,7 +106,10 @@ Why is it called a global object❓
        ...
 - your variable declaration using "var" and "function declaration" becomes properties of your window object.
 - Using "window" prefix is not mandatory.
-- document contains your complete HTML body in form of object.
+
+◆ DOCUMENT
+- Document is property(key-val pair) of window object,
+- So window has a key named "document" and that document has a value as a "HTML document".
 console.log(document);
 - inside your body there can be 1000 of children so we can store it in from of array.
 e.g. 
@@ -121,6 +124,8 @@ body={
 }
 
 ◆ METHODS OF DOM
+- No need to remember all these methods.
+
 const temp = document.getElementById("first")
 temp.innerHTML
 temp.innerText
@@ -131,5 +136,57 @@ What's the difference❓
 - innerText : Will display whatever is displaying on UI.
 - textContent : Ignore tag and will display entire text.
 
-No need to remember all these methods.
+➤ to create element:
+document.createElement()
+e.g. const newElement = document.createElement("h2");
+newElement.textContent = "Strike is coming!"
+newElement.id = "second"
+newElement.className = "second"
 
+- naw suppose there already element exists and below/after that you have to place this element.
+
+const element = document.getElementById("first");
+element.after(newElement);
+- similarly
+.before(..);
+
+.classList() : to assign multiple class name.
+.classList.remove("...") : remove class name.
+
+
+Why we use className instead of class❓
+- class is keyword in JavaScript.
+
+➤ To add element in list:
+<ul id="listing"></ul> (Consider this unordered list)
+
+const unorderedElement = document.getElementById("listing")
+
+const list = document.createElement("li")
+list.textContent = "Milk"
+↪ To add first
+unorderedElement.append(list)
+↪ to add second:
+.prepend();
+↪ to add in between
+- Say you have to add at index no 2
+list4.textContent = "tea"
+unorderedElement.children[1].after(list4);
+
+★ IMP:
+createDocumentFragment()
+- lightweight, offscreen(don't shows on screen) node/method that lets you build or group dom element before adding them on live webpage.
+- and once grouping done then you can add them once at a time on live webpage which will prevent ui re-rendering.
+- performance optimisation.
+
+e.g. const frag = document.createDocumentFragment();
+in loop : frag.append(list)
+out side loop after grouping in frag
+unorderedElement.append(frag)
+
+----------------------------------------------------------------------------------------------------------------------------------------
+
+◆ ➤ ❓ ★ 💡 ↪ 📌
+
+
+◆
