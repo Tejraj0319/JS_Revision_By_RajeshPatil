@@ -187,6 +187,71 @@ unorderedElement.append(frag)
 ----------------------------------------------------------------------------------------------------------------------------------------
 
 ◆ ➤ ❓ ★ 💡 ↪ 📌
+📌 Events in Javascript | Even and Event handler in Javascript | Javascript Full Course #15
+
+★ EVENT: mouse move,click, double click
+★ EVENT LISTENER: Listening the event(e.g.click, mouse move)
+★ EVENT ACTION: Strike is coming! (call the action)
 
 
-◆
+💡 The JavaScript code inside onclick is written as the attribute's value.We use double quotes because HTML attribute values are enclosed in quotes.
+💡 Events can override so better to use "addEventLIstener()". 
+
+- onClick is event-handler, It tells the browser what action to perform when an element is clicked.
+
+List of some js and react event-handlers
+        
+1.onclick / onClick :	When an element is clicked
+2.ondblclick / onDoubleClick :	When an element is double-clicked
+3.onchange / onChange :	When an input value changes
+4.oninput / onInput :	When the user types or changes input
+5.onsubmit / onSubmit :	When a form is submitted
+6.onkeydown / onKeyDown :	When a keyboard key is pressed
+7.onkeyup / onKeyUp :	When a keyboard key is released
+8.onfocus / onFocus :	When an element receives focus
+9.onblur / onBlur :	When an element loses focus
+10.onmouseover / onMouseOver :	When the mouse moves over an element
+11.onmouseout / onMouseOut :	When the mouse leaves an element
+12.onscroll / onScroll :	When an element is scrolled
+13.onload / onLoad :	When a resource finishes loading
+14.onerror / onError :	When a resource fails to load  
+
+
+◆ Bubbling
+- addEventListener has 3 attributes
+- addEventListener("event_name", function(){}, [Trickling])
+- Trickling: default value is "false".
+- Bubbling is the default event-listener behavior.(false)
+- If true then its Capturing.
+-Capturing and bubbling can be controlled using "Trickling".
+- Event propagation : is the process through which an event travels through the DOM tree when an event occurs on an element.
+
+There are three event propagation phases:
+↪ Capturing Phase (Trickling): The event travels from the outermost ancestor (window/document) down towards the target element.
+
+↪ Target Phase: The event reaches the actual element where the event occurred.
+
+↪ Bubbling Phase: 
+- The event travels back upward from the target element towards its ancestors.
+- To stop bubbling e.stopPropagation();
+
+- When you use addEventListener() It also gives you event object that object has all information about your event.
+ e.g. (...,function(e){console.log(e)})
+
+ - "event.target" identifies the actual DOM element where the event originally occurred.
+ - We can perform operations on child as well using "event.target"
+ e.g. e.target.textContent = "I am clicked!"
+
+
+Remember: 
+💡 Capturing: Top → Target
+💡 Bubbling: Target → Top
+
+
+Haw to remove eventListener❓
+- function handleClick(e){
+    e.target.textContent = "I am clicked!"
+}
+parent.addEventLIstener("click",handleClick)
+// to remove
+parent.removeEventLIstener("click",handleClick)

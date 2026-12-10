@@ -1,8 +1,9 @@
 // TYPEOF()
-// console.log(typeof(1))
-// console.log(typeof(1.2))
-// console.log(typeof(13.123))
-// console.log(typeof(NaN))
+// console.log(typeof 100);
+// console.log(typeof 10.5);
+// console.log(typeof Infinity);
+// console.log(typeof -Infinity);
+// console.log(typeof NaN);
 // console.log(typeof("1"))
 // console.log(typeof("Rajesh"))
 // console.log(typeof(true))

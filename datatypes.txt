@@ -1,0 +1,500 @@
+JavaScript Data Types – Complete Notes
+
+JavaScript divides data types into two major categories:
+1. Primitive Data Types
+2. Non-Primitive (Reference) Data Types
+
+We will also cover wrapper objects, boxing, unboxing, mutability, memory/reference behavior, and important rules.
+
+1. Primitive data types
+
+According to the ECMAScript specification, JavaScript has exactly 7 primitive types.
+
+| Primitive type | Example                 | Purpose                        |
+| -------------- | ----------------------- | ------------------------------ |
+| String         | `"Rajesh"`              | Textual data                   |
+| Number         | `100`, `10.5`           | Numeric values                 |
+| Boolean        | `true`, `false`         | Logical values                 |
+| Undefined      | `undefined`             | Missing/unassigned value       |
+| Null           | `null`                  | Intentional absence of a value |
+| BigInt         | `12345678901234567890n` | Large integers                 |
+| Symbol         | `Symbol("id")`          | Unique identifiers             |
+
+Let's understand each one.
+
+### 1.1 String
+Used to represent textual data.
+let name = "Rajesh";
+let city = 'Pune';
+let message = `Hello ${name}`;
+
+console.log(typeof name);
+
+Rules:
+
+- Strings can use single quotes, double quotes, or backticks.
+- Strings are immutable.
+- String indexing starts from `0`.
+- String methods return new strings rather than modifying the original string.
+
+Example:
+let str = "hello";
+
+str.toUpperCase();
+
+console.log(str);
+
+Why? Because `toUpperCase()` returns a new string. It doesn't modify the original string.
+
+### 1.2 Number
+
+JavaScript uses one primary `Number` type for both integers and floating-point numbers.
+let age = 25;
+let price = 99.50;
+let negative = -10;
+
+console.log(typeof age);
+console.log(typeof price);
+
+Unlike Java, JavaScript doesn't have separate primitive types like `int`, `float`, `double`, `short`, and `long`.
+
+Important Number values:
+
+| Value                     | Meaning           |
+| ------------------------- | ----------------- |
+| `Infinity`                | Positive infinity |
+| `-Infinity`               | Negative infinity |
+| `NaN`                     | Not a Number      |
+| `Number.MAX_SAFE_INTEGER` | 9007199254740991  |
+| `Number.MIN_SAFE_INTEGER` | -9007199254740991 |
+
+Example:
+console.log(10 / 0);       // Infinity
+console.log("hello" * 5);  // NaN (NaN usually appears when a numeric operation cannot produce a valid number.)
+
+1. If the first value is NaN, return false.
+2. If the second value is NaN, return false.
+
+console.log(typeof NaN);   // Number
+
+Important rule: JavaScript Number uses IEEE 754 double-precision 64-bit floating-point representation.
+
+This means not all decimal calculations produce perfectly precise results.
+console.log(0.1 + 0.2);
+// 0.3000000000000000
+
+### 1.3 Boolean
+
+Boolean represents logical values.
+
+It has only two possible primitive values:
+
+- `true`
+- `false`
+let isStudent = true;
+let isEmployed = false;
+
+console.log(typeof isStudent); // boolean
+
+Commonly used in:
+- Conditional statements
+- Loops
+- Comparisons
+- Logical operations
+let age = 22;
+console.log(age >= 18); // true
+
+### 1.4 Undefined
+`undefined` : represents a value that has not been assigned.
+let a;
+console.log(a);        // undefined
+console.log(typeof a); // undefined
+
+Other situations:
+function greet() {
+    let message;
+    return message;
+}
+console.log(greet()); // undefined
+
+Rules:
+- A declared variable without an assigned value gets `undefined`.
+- A function without an explicit return value returns `undefined`.
+- Accessing a missing object property returns `undefined`.
+let student = {
+    name: "Rajesh"
+};
+console.log(student.age); // undefine
+
+### 1.5 Null
+`null` represents the intentional absence of a value.
+let selectedStudent = null;
+console.log(selectedStudent); // null
+
+Example:
+Suppose you have a variable that will eventually store a student object, but currently no student is selected.
+let student = null;
+
+// Later
+student = {
+    name: "Rajesh",
+    age: 23
+}
+
+Important difference:
+
+| Undefined                      | Null                              |
+| ------------------------------ | --------------------------------- |
+| Generally means not assigned   | Intentionally represents no value |
+| `typeof` returns `"undefined"` | `typeof` returns `"object"`       |
+| Can occur automatically        | Commonly assigned explicitly      |
+
+Very important:
+console.log(typeof null); // object
+This is a historical JavaScript behavior. `null` is still a primitive. It's a classic error in js.
+
+### 1.7 Symbol
+
+Symbol creates a unique primitive value.
+let id1 = Symbol("id");
+let id2 = Symbol("id");
+
+console.log(id1 === id2); // false
+console.log(typeof id1); // symbol
+
+Even though both symbols have the same description "id", they are different values.
+
+Rules:
+- Every `Symbol()` call creates a unique symbol.
+- Symbols are immutable.
+- Symbols are often used as unique object property keys.
+- Two symbols with identical descriptions are not equal.
+
+Example:
+let id = Symbol("studentId");
+let student = {
+    name: "Rajesh",
+    [id]: 101
+};
+console.log(student[id]); // 10
+
+## 2. Non-Primitive data types (Objects)
+
+In JavaScript, the second major category is Object.
+- Arrays, functions, dates, maps, and other complex structures are different kinds of objects.
+
+| Object type | Example               |
+| ----------- | --------------------- |
+| Object      | `{name: "Rajesh"}`    |
+| Array       | `[10, 20, 30]`        |
+| Function    | `function greet() {}` |
+| Date        | `new Date()`          |
+| Map         | `new Map()`           |
+| Set         | `new Set()`           |
+| RegExp      | `/hello/`             |
+
+## 3. Rules of primitive vs non-primitive data types
+
+This is particularly important when learning JavaScript variables, objects, and memory behavior.
+
+| Property   | Primitive                   | Non-Primitive                    |
+| ---------- | --------------------------- | -------------------------------- |
+| Values     | Single primitive values     | Objects/complex structures       |
+| Mutability | Immutable                   | Generally mutable                |
+| Assignment | Copies the value            | Copies the reference             |
+| Comparison | Compares values             | Usually compares object identity |
+| Examples   | String, Number, Boolean     | Object, Array, Function          |
+
+### Rule 1: Primitive values are immutable
+let a = 10;
+a = 20;
+console.log(a); // 2
+Does this mean the primitive value changed?
+No. The variable `a` was reassigned to a different value. The original primitive value `10` was not modified.
+
+### Rule 2: Objects are mutable
+let student = {
+    name: "Rajesh"
+};
+student.name = "Amit";
+console.log(student.name); // Amit
+Here, we modified an existing object's property.
+
+### Rule 3: Primitive assignment copies the value
+let a = 10;
+let b = a;
+b = 20;
+console.log(a); // 10
+console.log(b); // 2
+Changing `b` doesn't affect `a`.
+
+### Rule 4: Object assignment copies the reference
+let obj1 = {
+    name: "Rajesh"
+};
+let obj2 = obj1;
+obj2.name = "Amit";
+console.log(obj1.name); // Amit
+console.log(obj2.name); // Amit
+
+- Both variables refer to the same object.
+
+Important - JavaScript is pass-by-value. 
+          - When an object is assigned or passed to a function, the value being copied is the reference to that object. It is not pass-by-reference.
+
+## 4. Wrapper classes / Wrapper objects in JavaScript
+
+This is an important concept, especially if you are coming from Java.
+
+### 4.1 Does JavaScript have wrapper classes?
+Yes, JavaScript has built-in wrapper objects, but they are not exactly the same as Java wrapper classes.
+
+In Java, you have:
+
+| Java primitive | Java wrapper class |
+| -------------- | ------------------ |
+| `int`          | `Integer`          |
+| `double`       | `Double`           |
+| `float`        | `Float`            |
+| `char`         | `Character`        |
+| `boolean`      | `Boolean`          |
+| `long`         | `Long`             |
+| `short`        | `Short`            |
+| `byte`         | `Byte`             |
+
+In JavaScript, the corresponding built-in wrapper constructors are:
+
+| JavaScript primitive | Wrapper object constructor |
+| -------------------- | -------------------------- |
+| `string`             | `String`                   |
+| `number`             | `Number`                   |
+| `boolean`            | `Boolean`                  |
+| `bigint`             | `BigInt`                   |
+| `symbol`             | `Symbol`                   |
+| `undefined`          | Not available              |
+| `null`               | Not available              |
+
+Notice that `BigInt` and `Symbol` also have corresponding wrapper object types, although their constructors cannot be used with `new`.
+
+### 4.2 Primitive vs wrapper object
+
+Let's understand using String.
+
+let a = "Rajesh";
+let b = new String("Rajesh");
+
+console.log(typeof a); // string
+console.log(typeof b); // object
+
+console.log(a === b); // false
+
+Why is the result `false`?
+
+Because:
+- `a` is a primitive string.
+- `b` is an object.
+- Strict equality does not consider these two values equal.
+
+### 4.3 Wrapper objects for other types
+let a = new Number(100);
+let b = new Boolean(true);
+let c = new String("Hello");
+
+console.log(typeof a); // object
+console.log(typeof b); // object
+console.log(typeof c); // object
+
+// Recommended
+let age = 25;
+// Avoid
+let age = new Number(25)
+
+### 4.4 Important wrapper constructor rules
+
+| Constructor | Without `new`             | With `new`             |
+| ----------- | ------------------------- | ---------------------- |
+| `String()`  | Returns primitive string  | Returns String object  |
+| `Number()`  | Returns primitive number  | Returns Number object  |
+| `Boolean()` | Returns primitive boolean | Returns Boolean object |
+| `BigInt()`  | Returns primitive bigint  | Throws TypeError       |
+| `Symbol()`  | Returns primitive symbol  | Throws TypeError       |
+
+Example:
+let a = String(100);
+let b = new String(100);
+
+console.log(typeof a); // string
+console.log(typeof b); // object
+
+For BigInt and Symbol:
+let x = BigInt(100);
+let y = Symbol("id");
+
+console.log(typeof x); // bigint
+console.log(typeof y); // symbol
+
+`new BigInt(100)` and `new Symbol("id")` throw TypeErrors.
+
+You can create their wrapper objects explicitly using `Object()`:
+let x = Object(100n);
+let y = Object(Symbol("id"));
+
+console.log(typeof x); // object
+console.log(typeof y); // object
+
+## 5. Auto-boxing (Automatic boxing)
+
+This is one of the most interesting JavaScript concepts.
+
+You already know that primitive values are not objects and don't have their own methods or properties.
+
+But look at this:
+let name = "Rajesh";
+
+console.log(name.toUpperCase());
+// RAJES
+
+If `name` is a primitive string, how can we call an object method on it?
+
+The answer is Auto-boxing.
+
+### How does auto-boxing work?
+
+When you access a property or method on certain primitive values, JavaScript automatically performs object coercion (boxing) to allow the property or method access.
+
+Conceptually:
+
+Primitive String
+
+# "Rajesh"
+
+AUTOMATIC BOXING
+
+Temporary String wrapper object
+
+`String("Rajesh")` conceptually
+
+Method execution
+
+`toUpperCase()`
+
+# "RAJESH"
+
+The diagram is a conceptual explanation; it does not mean JavaScript must physically allocate a new wrapper object every time. Engines can optimize this behavior.
+
+### Another example
+let num = 100;
+
+console.log(num.toFixed(2));
+// 100.0
+
+`toFixed()` is available through the Number object's prototype.
+
+JavaScript allows this method access even though `num` is a primitive number.
+
+### Important auto-boxing rules
+
+1. String, Number, Boolean, BigInt, and Symbol primitives can be automatically boxed for property access.
+2. `null` and `undefined` cannot be automatically boxed.
+3. Accessing a property on `null` or `undefined` throws a TypeError.
+4. Auto-boxing does not change the original primitive into an object.
+
+Example:
+let name = "Rajesh";
+
+console.log(name.length); // 6
+
+console.log(typeof name); // strin
+
+Even after accessing the `length` property, `name` remains a primitive string.
+
+Important practical example:
+let name = "Rajesh";
+
+name.city = "Pune";
+
+console.log(name.city); // undefine
+
+Why?
+
+The property assignment does not persist on the primitive. In strict mode, attempting this assignment throws a TypeError; outside strict mode, it is silently ineffective.
+
+MDN+2
+
+### 5.1 Boxing vs Unboxing
+
+| Concept  | Meaning                                                      |
+| -------- | ------------------------------------------------------------ |
+| Boxing   | Converting a primitive into its corresponding wrapper object |
+| Unboxing | Converting a wrapper object back into its primitive value    |
+
+Example:
+// Boxing
+let a = new Number(100);
+
+// Unboxing
+let b = a.valueOf();
+
+console.log(typeof a); // object
+console.log(typeof b); // Number
+
+`valueOf()` returns the primitive value stored inside the wrapper object.
+
+## 6. typeof operator – Identifying data types
+
+The `typeof` operator tells you the type of a value.
+console.log(typeof "Hello");       // string
+console.log(typeof 100);           // Numberr
+console.log(typeof true);          // boolean
+console.log(typeof undefined);     // undefined
+console.log(typeof 100n);          // bigint
+console.log(typeof Symbol("id"));  // symbol
+console.log(typeof {});            // object
+console.log(typeof []);            // object
+console.log(typeof function(){});  // function
+console.log(typeof null);          // objec
+
+Important interview traps:
+
+| Expression            | Output       |
+| --------------------- | ------------ |
+| `typeof null`         | `"object"`   |
+| `typeof []`           | `"object"`   |
+| `typeof {}`           | `"object"`   |
+| `typeof NaN`          | `"number"`   |
+| `typeof function(){}` | `"function"` |
+
+To check arrays:
+let arr = [10, 20, 30];
+
+console.log(Array.isArray(arr)); // true
+
+To check null:
+let value = null;
+
+console.log(value === null); // true
+
+## 7. Important rules to remember
+
+These are the rules I recommend keeping in your JavaScript notes.
+
+| No. | Rule                                                                                      |
+| --- | ----------------------------------------------------------------------------------------- |
+| 1   | JavaScript has 7 primitive types and 1 Object type.                                       |
+| 2   | Primitive values are immutable.                                                           |
+| 3   | Objects are generally mutable.                                                            |
+| 4   | Arrays are objects, not primitive types.                                                  |
+| 5   | Functions are objects with callable behavior.                                             |
+| 6   | Primitive assignment copies the value.                                                    |
+| 7   | Object assignment copies the reference value.                                             |
+| 8   | `typeof null` returns `"object"` due to historical behavior.                              |
+| 9   | `typeof NaN` returns `"number"`.                                                          |
+| 10  | JavaScript automatically boxes certain primitives when accessing properties.              |
+| 11  | `null` and `undefined` cannot be automatically boxed.                                     |
+| 12  | Avoid explicitly creating String, Number and Boolean wrapper objects using `new`.         |
+| 13  | JavaScript is dynamically typed; a variable can hold values of different types over time. |
+| 14  | `===` compares without performing type coercion.                                          |
+
+## 8. Test your understanding
+
+Try these questions without executing the code first.
