@@ -255,3 +255,49 @@ Haw to remove eventListener❓
 parent.addEventLIstener("click",handleClick)
 // to remove
 parent.removeEventLIstener("click",handleClick)
+
+
+
+----------------------------------------------------------------------------------------------------------------------------------------
+
+◆ ➤ ❓ ★ 💡 ↪ 📌
+
+📌 JavaScript Objects Explained In-Depth | Javascript Full Course #08
+- JavaScript objects do not support index-based access like arrays.
+- Stores key:"value" pair but internally it stores it like 
+  "key":"value"
+- Numeric property keys are automatically converted into strings.
+- After the dot, JavaScript expects a valid property identifier while adding property.
+  e.g. user.age  correct
+       user[age] wrong
+- When destructuring a property with an invalid identifier as its name, use propertyName: variableName to assign it to a valid variable.
+
+// Consider following object
+const user = {
+    key:"value"
+}
+
+CRUD on obj
+
+// Insert
+user.aadhar = 1234;
+
+// update
+user.aadhar number= 56789;
+
+// delete
+delete user.aadhar;
+
+//get 
+console.log(user.aadhar);
+console.log(user["aadhar"])
+
+- Remember while destructuring:
+property key	         Destructuring
+name 	                 { name }
+age 	                 { age }
+aadhar number         	 { "aadhar number": aadharNum }
+1                        { 1: number }
+first-name 	             { "first-name": firstName }
+full_name 	             { full_name }
+

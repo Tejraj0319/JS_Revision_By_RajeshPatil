@@ -1,101 +1,102 @@
-// methods to create Object
+const obj = {
 
-// 1. Using Object()
-const obj1 = new Object({
-    name:"xyz",
-    email:"xyz@gmail.com",
-    password:"xyz@123"
-})
+}
 
-// 2. Using class
-class Person {
-  constructor(name) {
-    this.name = name;
+// Insert
+obj.name = "Rajesh";
+
+let age = 25
+obj[age] = "25 is age!"; // age is an identifier, so JavaScript searches for a variable named age
+//Remember: obj[age] uses the value of the variable age as the key ("25")
+//   but
+obj["age_in_months"] = 74;  // "age" is a string literal/value
+
+// you and also store symbol
+const secretId = Symbol("id")
+obj[secretId] = 999;
+
+// to add keyname with space
+function addProperty(ref) {
+  ref["aadhar number"] = "1234 45678 7893"
+}
+addProperty(obj);
+//  with the same way you can also add function in object 
+function addMethod(ref) {
+  ref.greet = function () {
+    console.log("Hello " + this.name);
+  };
+}
+addMethod(obj);
+
+obj[1] = "number"; // converted to "1" internally
+
+
+// Get
+console.log(obj.name);
+// JavaScript objects do not support offset/index-based access like arrays.
+// console.log(obj[1]); 
+console.log(obj["aadhar number"]);
+console.log(obj[secretId]);
+console.log(obj["1"], " ", obj[1]);
+console.log(obj[25])
+console.log(obj.age_in_months)
+console.log(obj.greet())
+
+console.log("--------------------------------------------------")
+console.log("using objects")
+
+console.log("KEYS: ", Object.keys(obj));
+console.log("VALUES: ", Object.values(obj));
+console.log("OBJECT: ", Object.entries(obj));
+
+
+console.log("--------------------------------------------------")
+
+console.log("using loops")
+
+// looping
+for (let key in obj) {
+  console.log(key, ":", obj[key]);
+}
+// also done with
+// for(let [key, val] of Object.entries(obj)){
+//     console.log(key, val);
+// }
+
+console.log("--------------------------------------------------")
+console.log("destructuring");
+// "aadhar number" contains a space, so use property "alias"
+const { name, "aadhar number": aadharNum, 1: one } = obj;
+// although 1 is treated as a string in a object but while destructuring the variable name cannot start with digit
+console.log(name, aadharNum, one)
+
+
+console.log("--------------------------------------------------")
+console.log("Nested object")
+const user = {
+  name: "Xyz",
+  address: {
+    state: "Maharashtra",
+    city: "Pune",
+    pincode: 411041,
   }
 }
-const obj2 = new Person("Raj");
-console.log(obj2);
+console.log(user.address);
+console.log(user.address.city);
 
+// if you do 
 
-// 3. Using Object.create()
-const person = {
-  greet() {
-    console.log("Hello");
-  }
-};
-const obj3 = Object.create(person);
-obj3.name = "Raj";
-console.log(obj3.name); 
-obj3.greet();           
+// const user2 = user;
 
+// both user2 and user will point to same object referance.
+// if you want to create separate object then use spread operator it 
 
-// 4. Using Object Literal (Most Common)
-const obj4 = {
-  name: "Raj"
-};
-console.log(obj4);
+// const user2 = {...user};
 
-// 5. Using a Constructor Function
-function Person(name) {
-  this.name = name;
-}
-const obj5 = new Person("Raj");
-console.log(obj5);
+// Naw both are independant objects 
+// but only for 1st level for 2nd and 2nd onwords referance will be same
+// e.g. name = "xyz" will not change but city from address will change.
+// this is known as "SHALLOW COPY"
 
-
-
-// 6. Using the Object Constructor
-const obj6 = Object({
-  name: "Raj"
-});
-console.log(obj6);
-
-
-
-
-let changedName = (person.name = "Om")
-let name = person.name
-let age = person["age"]
-let deletedProperty = delete person.address
-
-console.log(`My name is ${person.name} and I am ${age} years old`)
-console.log(person)
-
-let isAvaliable = "name" in person
-console.log(isAvaliable)
-
-for(let i in person){
-    console.log(`${i} = ${person[i]}`)
-}
-
-const myObj = {
-    firstName: "Rajesh",
-    lastName: "Patil",
-    age: 24,
-    fullname: function () {
-        return `My name is ${this.firstName} ${this.lastName}`
-    }
-}
-console.log(myObj.fullname())
-
-
-// it returns keys form object in form of array
-console.log(Object.keys(person))
-// it returns values form object in form of array
-console.log(Object.values(person))
-// it returns key:value pair from object in form of array
-console.log(Object.entries(person))
-
-const target = {
-    name: "xyz",
-    email: "xyz@gmail.com"
-}
-const source = {
-    name: "abc",
-    email: "abc@gmail.com"
-}
-// It assigns properties of source object to target object
-console.log(Object.assign(target,source))
-
-
-// IMP: if you are storing keys in object in number datatype, while returning, it returns in a sorted format ascending, always.
+// to achieve "DEEP COPY" use structuredClone method
+const user2 = structuredClone(user);
