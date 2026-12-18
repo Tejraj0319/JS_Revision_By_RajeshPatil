@@ -310,7 +310,6 @@ first-name 	             { "first-name": firstName }
 full_name 	             { full_name }
 
 
-
 -----------------------------------------------------------------------------------------------------------------------------------------------
 
 ◆ ➤ ❓ ★ 💡 ↪ 📌
@@ -610,14 +609,208 @@ fetchUserAsync().then(user => {
 });
 console.log('End'); // Runs immediately!
 
-## Key Takeaways
-
-1. Single-threaded: JavaScript has ONE call stack
-2. Synchronous: Code runs line-by-line, blocking
-3. Web APIs: Browser provides async operations (timers, network, events)
-4. Event Loop: Checks if call stack is empty, then moves tasks from queues to call stack to execute
-5. Queues: area where your callback's get stored!
-
-This is why JavaScript can handle async operations despite being single-threaded - it delegates to the browser/runtime!
-
 💡 JavaScript DOESN'T know and DOESN'T care! JavaScript just calls the function and moves on. The browser decides what happens next.
+
+----------------------------------------------------------------------------------------------------------------------------------------------
+◆ ➤ ❓ ★ 💡 ↪ 📌
+
+📌 Promise in JS
+The `Promise` is an object that represents the eventual completion (or failure) of an asynchronous operation.
+
+➤ Promise Characteristics:
+1. A Promise is an object - You can store it in a variable.
+2. Represents future value - The value isn't available yet, but will be.
+3. Has 3 states(pending, fulfilled, rejected) - It changes state over time.
+4. One-time use - result are permanently locked never changes.
+
+➤ Promise States:
+A Promise can be in exactly ONE of three states at any time:
+
+1. PENDING (Initial state): "I'm working on it..."
+Success → 2. FULFILLED (Resolved) : "I got the result!"
+Failure → 3. REJECTED "Something went wrong!"
+
+Once FULFILLED or REJECTED, the promise is SETTLED (final)
+e.g.
+const myPromise = new Promise((resolve, reject) => {
+    // At this moment: Promise is PENDING
+    setTimeout(() => {
+        const success = true;
+        if (success) {
+            resolve("Success!"); // → Promise becomes FULFILLED
+        } else {
+            reject("Failed!");   // → Promise becomes REJECTED
+        }
+    }, 2000);
+});
+// myPromise is PENDING for 2 seconds
+// Then becomes FULFILLED with value "Success!"
+
+◆ State Transitions:
+const promise = new Promise((resolve, reject) => {
+    console.log("State: PENDING");
+    setTimeout(() => {
+        resolve("Done");
+        console.log("State: FULFILLED");
+        reject("Error"); // Ignored!
+        resolve("Again"); // Ignored!
+    }, 1000);
+});
+
+➤ Creating Promises
+Syntax:
+const promise = new Promise((resolve, reject) => {});
+
+➤ Consuming Promises
+- Once you have a promise, you need to consume it to get the result.
+e.g.
+function fetchData() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            const success = Math.random() > 0.5;
+            if (success) {
+                resolve({ data: "Some data" });
+            } else {
+                reject("Network error");
+            }
+        }, 1000);
+    });
+}
+// Consuming the promise:
+fetchData()
+    .then((result) => {
+        console.log("Success:", result);
+    })
+    .catch((error) => {
+        console.error("Error:", error);
+    })
+    .finally(() => {
+        console.log("Request completed");
+    });
+
+◆ Understanding .then() Parameters:
+- `.then()` can actually take TWO functions.
+- handles success (resolved part)
+promise.then(
+    (result) => {},
+    (error) => {}
+);
+But it's better to use .catch() for errors.
+
+
+➤ Promise Chaining (The Power of Promises!)
+promise
+    .then((result) => {
+        // your condition
+        return result * 2;
+    })
+    .then((doubledResult) => {
+        console.log(doubledResult);
+    });
+
+Example 1: Basic Chaining
+Promise.resolve(5)
+    .then((value) => {
+        console.log(value); // 5
+        return value * 2;
+    })
+    .then((value) => {
+        console.log(value); // 10
+        return value + 3;
+    })
+    .then((value) => {
+        console.log(value); // 13
+    });
+
+Example 2: Chaining Async Operations
+function step1() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            console.log("Step 1 complete");
+            resolve("Result from step 1");
+        }, 1000);
+    });
+}
+
+◆ .finally() Method
+- .finally() runs regardless of whether the promise succeeds or fails.
+
+When to Use .finally()❓
+Use `.finally()` for cleanup code that must always run:
+- Hide loading spinners
+- Close database connections
+- Re-enable buttons
+- Stop timers
+- Release resources
+
+Example 1: Loading Spinner
+function fetchData() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            const success = Math.random() > 0.5;
+            if (success) {
+                resolve({ data: "Data loaded" });
+            } else {
+                reject("Failed to load");
+            }
+        }, 2000);
+    });
+}
+
+// Show spinner
+console.log("🔄 Loading...");
+let isLoading = true;
+fetchData()
+    .then((result) => {
+        console.log("✅ Success:", result);
+    })
+    .catch((error) => {
+        console.error("❌ Error:", error);
+    })
+    .finally(() => {
+        // Always runs - hide spinner
+        isLoading = false;
+        console.log("⏹️ Loading stopped");
+    });
+
+# JSON vs JavaScript Object
+
+➤ Quick Visual Comparison
+// JavaScript Object
+const jsObject = {
+  name: "John",           // No quotes around key
+  age: 30,                // Number
+  active: true,           // Boolean
+  greet: function() {     // Can have functions
+    console.log("Hi!");
+  },
+  date: new Date(),       // Can have Date objects
+  undefined: undefined,   // Can have undefined
+};
+
+// JSON (String format)
+const jsonString = `{
+  "name": "John",
+  "age": 30,
+  "active": true
+}`;
+
+💡 Note: Must use double quotes, no functions, no undefined, etc.
+
+➤ Converting Between JSON and JavaScript Objects
+↪ JavaScript Object → JSON String
+const jsonString = JSON.stringify(user);
+
+↪ JSON String → JavaScript Object
+const user = JSON.parse(jsonString);
+
+## Why Does `fetch()` Return JSON?
+The flow:
+1. Server sends data as JSON string (text)
+2. `fetch()` receives it as a Response object
+3. `.json()` parses the JSON string → JavaScript object
+4. Now you can use it like a normal JS object
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------
+◆ ➤ ❓ ★ 💡 ↪ 📌
